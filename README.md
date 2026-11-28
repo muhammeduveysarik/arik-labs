@@ -1,92 +1,152 @@
-# ARIK LABS — Web Sitesi
+# ARIK LABS
 
-Otomotiv siber güvenliği odaklı kişisel Ar-Ge laboratuvarım **ARIK LABS**'in sitesi.
-İlk prototipim **PROTO-01**'in (telefonla kontrol edilen araç) yapım sürecini,
-tehdit modelini, yol haritasını ve geliştirme günlüğünü burada paylaşıyorum.
+**Otomotiv siber güvenliği laboratuvarı.** Kendi araçlarımı üretiyor, onlara saldırarak
+açıklarını buluyor, kapatıyor ve tüm süreci açıkça belgeliyorum.
+
+<!-- DÜZENLE: Vercel adresi belli olunca aşağıdaki "Canlı site" bağlantısını güncelle. -->
+**Canlı site:** _yakında_ · **İletişim:** [muveysarik6@gmail.com](mailto:muveysarik6@gmail.com) · [LinkedIn](https://www.linkedin.com/in/muveys/)
+
+<p align="center">
+  <img src="images/proto-01-tamamlandi.jpg" alt="PROTO-01: akrilik şasi üzerinde Arduino Uno, L298N motor sürücü ve iki DC motorlu araç" width="420">
+</p>
+
+---
+
+## İçindekiler
+
+- [Proje hakkında](#proje-hakkında)
+- [Sayfalar](#sayfalar)
+- [Teknik yapı](#teknik-yapı)
+- [Yerelde çalıştırma](#yerelde-çalıştırma)
+- [Siteyi düzenleme](#siteyi-düzenleme)
+- [Yeni günlük (devlog) kaydı ekleme](#yeni-günlük-devlog-kaydı-ekleme)
+- [Yayına alma (Vercel)](#yayına-alma-vercel)
+- [Etik beyan](#etik-beyan)
+
+---
+
+## Proje hakkında
+
+**PROTO-01**, telefonla Bluetooth üzerinden kontrol edilen deneysel bir araç. Amacı hız ya
+da görünüş değil: gerçek bir aracın kablosuz bağlantısında yaşanabilecek güvenlik
+sorunlarını küçük ve kontrollü bir ortamda incelemek.
+
+| Bileşen | Değer |
+|---|---|
+| Kontrol kartı | Arduino Uno |
+| Kablosuz bağlantı | Bluetooth (HC-05 / HC-06) |
+| Motor sürücü | L298N |
+| Tahrik | 2× DC redüktörlü motor + sarhoş teker (2WD) |
+| Durum | Faz 1 tamamlandı · Faz 2 (güvenli bağlantı) sürüyor |
+
+**Yol haritası:** Kumandalı araç → Güvenli bağlantı → Sensörler ve otomatik fren →
+CAN Bus → Kontrollü güvenlik testleri → Otonom ve güvenli araç
+
+## Sayfalar
+
+| Dosya | İçerik |
+|---|---|
+| `index.html` | Ana sayfa: slogan, PROTO-01, rakamlar, yol haritası özeti, son kayıtlar |
+| `proje.html` | PROTO-01: teknik özellikler, yapım süreci, sorunlar, galeri |
+| `guvenlik.html` | Tehdit modeli, risk seviyeleri, çözüm planları, etik beyan |
+| `yol-haritasi.html` | 6 fazlık yol haritası |
+| `gunluk.html` | Geliştirme günlüğü (devlog) |
+| `hakkimda.html` | Hakkımda |
+| `iletisim.html` | İletişim |
+| `404.html` | Bulunamayan sayfa |
+
+## Teknik yapı
 
 - Sadece **HTML + CSS + az miktarda düz JavaScript**. Framework yok, build adımı yok.
-- Vercel'e doğrudan deploy edilebilir statik site.
-- Mobil öncelikli, erişilebilir (klavye ile gezinme, alt metinler, kontrast), SEO ve Open Graph etiketleri hazır.
+- Mobil öncelikli, klavye ile gezilebilir, ekran okuyucu uyumlu.
+- SEO etiketleri, Open Graph önizlemesi, favicon, `sitemap.xml` ve `robots.txt` hazır.
+- Hafif tutuldu: Lighthouse (mobil) hedefi 90+.
 
-## Klasör yapısı
-
-```
-.
-├── index.html          Ana sayfa
-├── proje.html          PROTO-01 detay sayfası
-├── guvenlik.html       Tehdit modeli + etik beyan
-├── yol-haritasi.html   6 fazlık yol haritası
-├── gunluk.html         Geliştirme günlüğü (devlog)
-├── hakkimda.html       Hakkımda
-├── iletisim.html       İletişim
-├── 404.html            Bulunamayan sayfa
-├── css/style.css       Tüm sayfaların ortak stili
-├── js/main.js          Mobil menü + kaydırınca belirme animasyonu
-├── images/             Araç ve profil fotoğrafları (bkz. images/README.md)
-├── assets/             Favicon, sosyal medya görseli (og-image.png), manifest
-├── robots.txt, sitemap.xml, vercel.json
+```text
+arik-labs/
+├── index.html, proje.html, guvenlik.html, yol-haritasi.html,
+│   gunluk.html, hakkimda.html, iletisim.html, 404.html
+├── css/
+│   └── style.css        Tüm sayfaların ortak stili
+├── js/
+│   └── main.js          Mobil menü ve kaydırınca belirme animasyonu
+├── images/              Araç fotoğrafları (bkz. images/README.md)
+├── assets/              Favicon, sosyal medya görseli, manifest
+├── robots.txt
+├── sitemap.xml
+└── vercel.json          Önbellek ve güvenlik başlıkları
 ```
 
-## Yerelde açmak
+## Yerelde çalıştırma
 
-Herhangi bir basit sunucu yeterli (dosyaya çift tıklamak yerine sunucu kullan;
-bağlantılar `/` ile başladığı için böylesi doğru çalışır):
+Bağlantılar `/` ile başladığı için dosyaya çift tıklamak yerine basit bir sunucu kullan:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Sonra tarayıcıda `http://localhost:8080` adresini aç.
+Ardından tarayıcıda `http://localhost:8080` adresini aç.
 
-## Nasıl düzenlenir?
+## Siteyi düzenleme
 
-1. **`DÜZENLE` yorumlarını bul.** Doldurman gereken her yer `<!-- DÜZENLE: ... -->`
-   yorumuyla işaretli. Hepsini listelemek için:
-   ```bash
-   grep -rn "DÜZENLE" --include="*.html" --include="*.css" --include="*.txt" --include="*.xml" .
-   ```
-2. **"Belirtilecek" yazan alanlar** henüz bilinmeyen bilgilerdir (motor sürücü, motorlar,
-   pil, üniversite adı vb.). Bunları gerçek bilgilerle değiştir. Uydurma rakam yazma.
-3. **Fotoğraflar:** Fotoğrafı `/images` klasörüne koy, ilgili `<div class="ph" ...>`
-   yer tutucusunu hemen üstündeki `DÜZENLE` yorumundaki `<img ...>` satırıyla değiştir.
-   `alt` metnine fotoğrafta ne göründüğünü yaz.
-4. **Renk:** Tek vurgu rengi `css/style.css` içinde `--accent` değişkenidir.
-5. **Menü / alt bilgi:** Her sayfada aynı kopyası var. Bir bağlantıyı değiştirirsen
-   tüm `.html` dosyalarında değiştir.
-6. **Alan adı:** Kendi alan adını alınca `https://ariklabs.vercel.app` geçen her yeri
-   (HTML `<head>` kısımları, `robots.txt`, `sitemap.xml`) değiştir.
+**1. `DÜZENLE` yorumlarını bul.** Doldurulması gereken her yer HTML içinde
+`<!-- DÜZENLE: ... -->` yorumuyla işaretli. Hepsini listelemek için:
 
-## Yeni devlog kaydı nasıl eklenir?
+```bash
+grep -rn "DÜZENLE" --include="*.html" --include="*.txt" --include="*.xml" .
+```
 
-1. `gunluk.html` dosyasını aç. Listenin en üstünde yorum içinde hazır bir
-   **YENİ KAYIT ŞABLONU** var.
-2. Şablondaki `<article> ... </article>` bloğunu kopyala, `<!--` `-->` işaretleri
-   olmadan listenin **en üstüne** (şablonun hemen altına) yapıştır.
-3. Doldur:
-   - `id="kayit-004"` ve `#004` → bir önceki numaranın bir fazlası
-   - `<time datetime="2026-12-01">1 Aralık 2026</time>` → tarih (datetime `YYYY-AA-GG`)
-   - Kategori, başlık (`<h2>`), metin ve etiketler (`<li>Etiket</li>`)
-4. **Ana sayfayı güncelle:** `index.html` içindeki "Son kayıtlar" bölümünde
-   en yeni 3 kayıt gösterilir. Yeni kaydı oraya da en üste ekle, en alttakini sil.
-   Ana sayfada başlık etiketi `<h3>` olmalı (gunluk.html'de `<h2>`).
-5. Ana sayfadaki "Günlük kaydı" rakamını bir artır.
+**2. "Belirtilecek" yazan alanları doldur.** Bunlar henüz bilinmeyen bilgiler
+(pil voltajı, kontrol uygulaması, üniversite adı vb.). Uydurma rakam yazma.
 
-## Vercel'e deploy
+**3. Fotoğraf ekle.** Fotoğrafı `images/` klasörüne koy ve ilgili yer tutucu
+`<div class="ph" ...>` satırını şu kalıpla değiştir:
 
-1. Bu repoyu GitHub'a gönder.
-2. vercel.com → **Add New → Project** → repoyu seç.
+```html
+<img class="photo" src="/images/DOSYA.jpg" alt="Fotoğrafta ne göründüğü" width="1200" height="1600" loading="lazy" decoding="async">
+```
+
+**4. Renk.** Sitenin tek vurgu rengi `css/style.css` içindeki `--accent` değişkenidir.
+
+**5. Menü ve alt bilgi.** Her sayfada aynı kopyası var; bir bağlantıyı değiştirirsen
+tüm `.html` dosyalarında değiştir.
+
+**6. Alan adı.** `https://ariklabs.vercel.app` geçen her yeri (HTML `<head>` kısımları,
+`robots.txt`, `sitemap.xml`) gerçek adresle değiştir.
+
+## Yeni günlük (devlog) kaydı ekleme
+
+1. `gunluk.html` dosyasını aç. Listenin en üstünde, yorum içinde **YENİ KAYIT ŞABLONU** var.
+2. Şablondaki `<article> … </article>` bloğunu kopyala ve yorum işaretleri olmadan
+   şablonun hemen altına yapıştır.
+3. Şunları doldur:
+
+   | Alan | Örnek |
+   |---|---|
+   | Kayıt numarası | `id="kayit-004"` ve `#004` (bir öncekinin bir fazlası) |
+   | Tarih | `<time datetime="2026-12-01">1 Aralık 2026</time>` |
+   | İçerik | Kategori, başlık (`<h2>`), metin, etiketler (`<li>Etiket</li>`) |
+
+4. `index.html` içindeki **Son kayıtlar** bölümüne de aynı kaydı en üste ekle, en
+   alttakini sil. Ana sayfada başlık etiketi `<h3>` olmalı.
+5. Ana sayfadaki **Günlük kaydı** rakamını bir artır.
+
+## Yayına alma (Vercel)
+
+1. [vercel.com](https://vercel.com) → **Continue with GitHub** ile giriş yap.
+2. **Add New… → Project** → `arik-labs` deposunu seç → **Import**.
 3. Framework Preset: **Other**. Build Command ve Output Directory **boş** kalsın.
-4. **Deploy**. `404.html` Vercel tarafından otomatik kullanılır; `vercel.json`
-   önbellek ve güvenlik başlıklarını ekler.
+4. **Deploy**.
 
-## Kontrol listesi (yayından önce)
+Bundan sonra `main` dalına yapılan her push siteyi otomatik günceller.
+`404.html` Vercel tarafından otomatik kullanılır.
 
-- [ ] Tüm `DÜZENLE` yorumları gözden geçirildi
-- [ ] Fotoğraflar sıkıştırıldı (her biri ~300 KB altı) ve alt metinleri yazıldı
-- [ ] Alan adı adresleri güncellendi
-- [ ] Lighthouse (Chrome DevTools → Lighthouse) ile tekrar ölçüldü
+## Etik beyan
 
-## Etik
+Bu projedeki tüm güvenlik testleri **yalnızca bana ait araçlar** üzerinde, kontrollü bir
+ortamda yapılır. Başka kişilere veya kurumlara ait hiçbir araç, cihaz ya da ağ üzerinde
+izinsiz test yapılmaz. Ayrıntılar: [`guvenlik.html`](guvenlik.html).
 
-Bu sitedeki tüm güvenlik çalışmaları yalnızca bana ait araçlarda yapılır.
-Ayrıntılar: `guvenlik.html` → Etik beyan.
+---
+
+© 2026 ARIK LABS · Muhammed Üveys Arık
