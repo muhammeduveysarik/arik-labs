@@ -41,8 +41,8 @@ CAN Bus → Kontrollü güvenlik testleri → Otonom ve güvenli araç
 
 | Sayfa | İçerik |
 |---|---|
-| Ana sayfa | slogan, PROTO-01, rakamlar, yol haritası özeti, son kayıtlar |
-| PROTO-01 | teknik özellikler, yapım süreci, sorunlar, galeri |
+| Ana sayfa | Slogan, PROTO-01, rakamlar, yol haritası özeti, son kayıtlar |
+| PROTO-01 | Teknik özellikler, yapım süreci, sorunlar, galeri |
 | Güvenlik | Tehdit modeli, risk seviyeleri, çözüm planları, etik beyan |
 | Yol haritası | 6 fazlık gelişim planı |
 | Günlük | Geliştirme günlüğü: kararlar, testler, öğrendiklerim |
