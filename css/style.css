@@ -573,6 +573,10 @@ a.card:hover, .card--hover:hover { background: var(--bg-2); }
   border: 1px solid var(--line);
   background: var(--bg-2);
 }
+.photo--portrait { aspect-ratio: 4 / 5; }
+/* Proje sayfası kapağı: iki fotoğraf yan yana (mobilde alt alta) */
+.photo-pair { display: grid; gap: 1.5rem; }
+@media (min-width: 700px) { .photo-pair { grid-template-columns: 1fr 1fr; } }
 figure { margin: 0; }
 figcaption {
   display: flex;
@@ -735,7 +739,14 @@ figcaption b { color: var(--faint); font-weight: 500; }
 @media (min-width: 900px) { .feature { grid-template-columns: 1fr 1fr; } }
 .feature-media { border-bottom: 1px solid var(--line); }
 @media (min-width: 900px) { .feature-media { border-bottom: 0; border-right: 1px solid var(--line); } }
-.feature-media .ph, .feature-media .photo { aspect-ratio: auto; height: 100%; min-height: 280px; border: 0; }
+.feature-media { position: relative; }
+.feature-media .ph { aspect-ratio: auto; height: 100%; min-height: 280px; border: 0; }
+.feature-media .photo { aspect-ratio: 4 / 3; border: 0; object-position: 50% 40%; }
+@media (min-width: 900px) {
+  .feature-media { min-height: 420px; }
+  /* Masaüstünde fotoğraf, yanındaki metnin yüksekliğini doldurur */
+  .feature-media .photo { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+}
 .feature-body { display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.75rem, 4vw, 3rem); }
 .feature-body .spec-table { margin-top: 0.5rem; }
 

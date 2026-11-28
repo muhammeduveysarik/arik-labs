@@ -77,12 +77,17 @@
     </section>
 
     <!-- ===== KAPAK FOTOĞRAFI ===== -->
-    <section class="container" aria-label="Kapak fotoğrafı">
-      <figure class="reveal">
-        <!-- DÜZENLE: <img class="photo" style="aspect-ratio:16/9" src="/images/proto-01-genel.jpg" alt="PROTO-01'in genel görünümü" width="1600" height="900" loading="lazy" decoding="async"> -->
-        <div class="ph ph--wide" role="img" aria-label="PROTO-01 genel görünüm fotoğrafı için yer tutucu"><span>Foto · proto-01-genel.jpg</span></div>
-        <figcaption><span>PROTO-01 — genel görünüm</span><b>FIG.02</b></figcaption>
-      </figure>
+    <section class="container" aria-label="PROTO-01 fotoğrafları">
+      <div class="photo-pair">
+        <figure class="reveal">
+          <img class="photo photo--portrait" src="/images/proto-01-tamamlandi.jpg" alt="Tamamlanmış PROTO-01: şeffaf akrilik şasi üzerinde Arduino Uno, kırmızı L298N motor sürücü, sarı tekerlekli iki DC motor ve renkli jumper kablolar" width="1200" height="1600" decoding="async">
+          <figcaption><span>PROTO-01 — tamamlanmış hâl</span><b>FIG.02</b></figcaption>
+        </figure>
+        <figure class="reveal" style="--d:.08s">
+          <img class="photo photo--portrait" src="/images/proto-01-montaj.jpg" alt="Montaj aşamasında PROTO-01: dizüstü bilgisayara USB ile bağlı Arduino Uno, L298N motor sürücü, HC-05/06 Bluetooth modülü, dörtlü AA pil yuvası ve iki tekerlekli akrilik şasi" width="1200" height="1600" loading="lazy" decoding="async">
+          <figcaption><span>Montaj ve ilk kablolama</span><b>FIG.03</b></figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- ===== TEKNİK ÖZELLİKLER ===== -->
@@ -101,10 +106,10 @@
               <tr><th scope="row">Kontrol kartı</th><td>Arduino Uno (ATmega328P)</td></tr>
               <tr><th scope="row">Kablosuz bağlantı</th><td>Bluetooth Classic — HC-05 / HC-06 modülü (seri port profili)</td></tr>
               <tr><th scope="row">Kontrol arayüzü</th><td>Akıllı telefon · <!-- DÜZENLE: kullandığın uygulamanın adı --> <span class="tbd">Belirtilecek</span></td></tr>
-              <tr><th scope="row">Motor sürücü</th><td><!-- DÜZENLE: ör. L298N / L293D --> <span class="tbd">Belirtilecek</span></td></tr>
-              <tr><th scope="row">Motorlar</th><td><!-- DÜZENLE: adet ve tip, ör. 4× DC redüktörlü motor --> <span class="tbd">Belirtilecek</span></td></tr>
-              <tr><th scope="row">Güç kaynağı</th><td><!-- DÜZENLE: pil tipi ve voltajı --> <span class="tbd">Belirtilecek</span></td></tr>
-              <tr><th scope="row">Şasi</th><td><!-- DÜZENLE: hazır kit mi, kendi yapımın mı --> <span class="tbd">Belirtilecek</span></td></tr>
+              <tr><th scope="row">Motor sürücü</th><td>L298N çift H-köprü modülü <!-- DÜZENLE: Fotoğraftan tespit edildi, doğrula. --></td></tr>
+              <tr><th scope="row">Motorlar</th><td>2× DC redüktörlü motor (sarı “TT” tipi) + ön sarhoş teker · 2WD <!-- DÜZENLE: Fotoğraftan tespit edildi, doğrula. --></td></tr>
+              <tr><th scope="row">Güç kaynağı</th><td>4× AA pil yuvası <!-- DÜZENLE: Fotoğraftan tespit edildi. Voltajı ve Arduino'yu ayrı bir powerbank ile besliyorsan onu da yaz. --></td></tr>
+              <tr><th scope="row">Şasi</th><td>Şeffaf akrilik 2WD şasi <!-- DÜZENLE: Hazır kit mi? Doğrula. --></td></tr>
               <tr><th scope="row">Yazılım</th><td>Arduino (C/C++) · <!-- DÜZENLE: GitHub kod linki --> <span class="tbd">Belirtilecek</span></td></tr>
               <tr><th scope="row">Boyut / ağırlık</th><td><!-- DÜZENLE --> <span class="tbd">Belirtilecek</span></td></tr>
             </tbody>
@@ -195,11 +200,11 @@
              Her fotoğrafa ne gösterdiğini anlatan bir alt metni mutlaka yaz. -->
         <div class="gallery">
           <figure class="reveal"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: parçalar"><span>galeri-01.jpg</span></div><figcaption><span>Parçalar</span><b>01</b></figcaption></figure>
-          <figure class="reveal" style="--d:.05s"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: montaj"><span>galeri-02.jpg</span></div><figcaption><span>Montaj</span><b>02</b></figcaption></figure>
+          <figure class="reveal" style="--d:.05s"><img class="photo" src="/images/proto-01-montaj.jpg" alt="Montaj aşamasında PROTO-01: dizüstü bilgisayara USB ile bağlı Arduino Uno, L298N motor sürücü, HC-05/06 Bluetooth modülü, dörtlü AA pil yuvası ve iki tekerlekli akrilik şasi" width="1200" height="1600" loading="lazy" decoding="async"><figcaption><span>Montaj</span><b>02</b></figcaption></figure>
           <figure class="reveal" style="--d:.1s"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: kablolama"><span>galeri-03.jpg</span></div><figcaption><span>Kablolama</span><b>03</b></figcaption></figure>
           <figure class="reveal"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: kod"><span>galeri-04.jpg</span></div><figcaption><span>Yazılım</span><b>04</b></figcaption></figure>
           <figure class="reveal" style="--d:.05s"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: ilk test"><span>galeri-05.jpg</span></div><figcaption><span>İlk test</span><b>05</b></figcaption></figure>
-          <figure class="reveal" style="--d:.1s"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: son hâl"><span>galeri-06.jpg</span></div><figcaption><span>Son hâl</span><b>06</b></figcaption></figure>
+          <figure class="reveal" style="--d:.1s"><img class="photo" src="/images/proto-01-tamamlandi.jpg" alt="Tamamlanmış PROTO-01: şeffaf akrilik şasi üzerinde Arduino Uno, kırmızı L298N motor sürücü, sarı tekerlekli iki DC motor ve renkli jumper kablolar" width="1200" height="1600" loading="lazy" decoding="async"><figcaption><span>Son hâl</span><b>06</b></figcaption></figure>
         </div>
       </div>
     </section>

@@ -104,7 +104,7 @@
           <figure class="drawing reveal" style="--d:.15s">
             <div class="drawing-head" aria-hidden="true"><span>FIG.01 — PROTO-01</span><span>Üst görünüş · REV A</span></div>
             <svg class="draw-in" viewBox="0 0 420 300" role="img" aria-labelledby="fig-title">
-              <title id="fig-title">PROTO-01 aracının üstten görünüşlü temsili teknik çizimi: şasi, dört tekerlek, kontrol kartı ve Bluetooth modülü.</title>
+              <title id="fig-title">PROTO-01 aracının üstten görünüşlü temsili teknik çizimi: şasi, iki tahrikli tekerlek ve önde sarhoş teker, kontrol kartı, motor sürücü ve Bluetooth modülü.</title>
               <!-- ölçü çizgileri -->
               <path class="dim" d="M95 34 H325 M95 28 V40 M325 28 V40"/>
               <text x="198" y="24">L = ___ mm</text>
@@ -113,23 +113,26 @@
               <!-- şasi -->
               <rect class="stroke" x="95" y="70" width="230" height="160" rx="6"/>
               <path class="stroke-thin" d="M95 150 H325 M210 70 V230"/>
-              <!-- tekerlekler -->
+              <!-- tekerlekler: arkada 2 tahrikli teker, önde sarhoş teker (2WD) -->
               <rect class="stroke" x="110" y="48" width="56" height="20" rx="2"/>
-              <rect class="stroke" x="254" y="48" width="56" height="20" rx="2"/>
               <rect class="stroke" x="110" y="232" width="56" height="20" rx="2"/>
-              <rect class="stroke" x="254" y="232" width="56" height="20" rx="2"/>
+              <circle class="stroke" cx="298" cy="150" r="13"/>
+              <circle class="stroke-thin" cx="298" cy="150" r="5"/>
               <!-- motorlar -->
               <rect class="stroke-thin" x="122" y="76" width="32" height="22"/>
-              <rect class="stroke-thin" x="266" y="76" width="32" height="22"/>
               <rect class="stroke-thin" x="122" y="202" width="32" height="22"/>
-              <rect class="stroke-thin" x="266" y="202" width="32" height="22"/>
+              <text x="122" y="114">M1</text>
+              <text x="122" y="198">M2</text>
               <!-- kontrol kartı -->
               <rect class="stroke" x="168" y="112" width="84" height="56" rx="2"/>
               <text x="182" y="144">MCU</text>
+              <!-- motor sürücü -->
+              <rect class="stroke-thin" x="226" y="84" width="40" height="22"/>
+              <text x="229" y="80">DRV</text>
               <!-- bluetooth modülü (vurgulu: saldırı yüzeyi) -->
-              <rect class="stroke-accent" x="268" y="126" width="34" height="18"/>
-              <path class="stroke-accent" d="M302 135 H340"/>
-              <text class="accent" x="300" y="122">RF</text>
+              <rect class="stroke-accent" x="268" y="196" width="34" height="16"/>
+              <path class="stroke-accent" d="M302 204 H340"/>
+              <text class="accent" x="306" y="196">RF</text>
               <!-- pil -->
               <rect class="stroke-thin" x="168" y="180" width="84" height="16"/>
               <text x="12" y="290">ÖLÇEK — / BİRİM mm</text>
@@ -152,9 +155,8 @@
         </div>
         <article class="feature ticks reveal">
           <div class="feature-media">
-            <!-- DÜZENLE: Fotoğraf ekleyince bu div'i şununla değiştir:
-                 <img class="photo" src="/images/proto-01-kapak.jpg" alt="PROTO-01 aracının yandan görünüşü" width="1200" height="900" loading="lazy" decoding="async"> -->
-            <div class="ph" role="img" aria-label="PROTO-01 fotoğrafı için yer tutucu"><span>Foto · proto-01-kapak.jpg</span></div>
+            <!-- DÜZENLE: Kapak fotoğrafını değiştirmek için src ve alt'ı güncelle. -->
+            <img class="photo" src="/images/proto-01-tamamlandi.jpg" alt="Tamamlanmış PROTO-01: şeffaf akrilik şasi üzerinde Arduino Uno, kırmızı L298N motor sürücü, sarı tekerlekli iki DC motor ve renkli jumper kablolar" width="1200" height="1600" loading="lazy" decoding="async">
           </div>
           <div class="feature-body">
             <span class="badge badge--done">Faz 1 tamamlandı</span>
