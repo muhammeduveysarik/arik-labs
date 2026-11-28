@@ -8,8 +8,8 @@
   <meta name="author" content="Muhammed Üveys Arık">
   <meta name="theme-color" content="#0a0d12">
   <meta name="color-scheme" content="dark">
-  <!-- DÜZENLE: Kendi alan adını alınca aşağıdaki tüm "https://ariklabs.vercel.app" adreslerini değiştir. -->
-  <link rel="canonical" href="https://ariklabs.vercel.app/proje.html">
+  <!-- DÜZENLE: İleride kendi alan adını alırsan aşağıdaki "https://arik-labs.vercel.app" adreslerini değiştir. -->
+  <link rel="canonical" href="https://arik-labs.vercel.app/proje.html">
 
   <!-- Open Graph / sosyal medya önizlemesi -->
   <meta property="og:type" content="article">
@@ -17,9 +17,9 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="PROTO-01 — ARIK LABS">
   <meta property="og:description" content="PROTO-01: Arduino Uno ve Bluetooth ile telefondan kontrol edilen deneysel araç. Teknik özellikler, yapım süreci, sorunlar ve öğrenilenler.">
-  <meta property="og:url" content="https://ariklabs.vercel.app/proje.html">
+  <meta property="og:url" content="https://arik-labs.vercel.app/proje.html">
   <!-- DÜZENLE: İstersen /assets/og-image.png dosyasını kendi görselinle (1200x630) değiştir. -->
-  <meta property="og:image" content="https://ariklabs.vercel.app/assets/og-image.png">
+  <meta property="og:image" content="https://arik-labs.vercel.app/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ARIK LABS — otomotiv siber güvenliği laboratuvarı">
@@ -163,51 +163,48 @@
         <div class="section-head">
           <p class="eyebrow">03 / Sorunlar ve öğrendiklerim</p>
           <h2 id="h-lessons" class="reveal">Neler ters gitti, ne öğrendim?</h2>
-          <p class="lead reveal">Her sorunu aynı yapıyla kaydediyorum: ne oldu, neden oldu, nasıl çözdüm, ne öğrendim.</p>
+          <p class="lead reveal">Her sorunu aynı yapıyla kaydediyorum: ne oldu, nasıl çözdüm, ne öğrendim.</p>
         </div>
-        <!-- DÜZENLE: Aşağıdaki kartları gerçek sorunlarınla doldur. Yeni sorun için bir <article> bloğunu kopyala. -->
+        <!-- DÜZENLE: "Çözüm" satırlarını kendi yaptığın çözümle karşılaştır; farklıysa düzelt.
+             Yeni sorun eklemek için bir <article class="card"> bloğunu kopyala, numarayı artır. -->
         <div class="grid grid-2">
           <article class="card reveal">
             <span class="card-num">SORUN 01</span>
-            <h3>Başlık ekle</h3>
+            <h3>Bluetooth bağlantısı kurulamadı</h3>
             <dl class="stack" style="margin:0">
-              <div><dt class="eyebrow eyebrow--plain">Ne oldu?</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
-              <div><dt class="eyebrow eyebrow--plain">Çözüm</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
-              <div><dt class="eyebrow eyebrow--plain">Öğrendiğim</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
+              <div><dt class="eyebrow eyebrow--plain">Ne oldu?</dt><dd class="muted" style="margin:.25rem 0 0">Telefon ile HC-05/06 modülü arasında bağlantı kurulamadı; telefondan gönderilen komutlar araca ulaşmadı.</dd></div>
+              <div><dt class="eyebrow eyebrow--plain">Çözüm</dt><dd class="muted" style="margin:.25rem 0 0">Bağlantıyı adım adım kontrol etmek: modülün TX ucunun Arduino'nun RX'ine, RX ucunun TX'ine çapraz bağlı olması, haberleşme hızının (baud rate) kod ile modülde aynı olması ve telefonla doğru eşleştirme.</dd></div>
+              <div><dt class="eyebrow eyebrow--plain">Öğrendiğim</dt><dd class="muted" style="margin:.25rem 0 0">Kablosuz bağlantı sorunlarının çoğu kablosuz tarafta değil, kablolamada ve ayarlarda çıkıyor. Bu deneyim, Faz 2'de bağlantının güvenliğini incelerken de başlangıç noktam oldu.</dd></div>
             </dl>
           </article>
           <article class="card reveal" style="--d:.08s">
             <span class="card-num">SORUN 02</span>
-            <h3>Başlık ekle</h3>
+            <h3>Arduino'ya kod yüklenmedi</h3>
             <dl class="stack" style="margin:0">
-              <div><dt class="eyebrow eyebrow--plain">Ne oldu?</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
-              <div><dt class="eyebrow eyebrow--plain">Çözüm</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
-              <div><dt class="eyebrow eyebrow--plain">Öğrendiğim</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
+              <div><dt class="eyebrow eyebrow--plain">Ne oldu?</dt><dd class="muted" style="margin:.25rem 0 0">Bluetooth modülü takılıyken bilgisayardan Arduino'ya kod yüklemeye çalıştığımda yükleme hata verdi.</dd></div>
+              <div><dt class="eyebrow eyebrow--plain">Çözüm</dt><dd class="muted" style="margin:.25rem 0 0">Kod yüklerken Bluetooth modülünün RX/TX kablolarını çıkarıp, yükleme bitince geri takmak.</dd></div>
+              <div><dt class="eyebrow eyebrow--plain">Öğrendiğim</dt><dd class="muted" style="margin:.25rem 0 0">Arduino Uno'da 0 (RX) ve 1 (TX) pinleri, bilgisayarla USB üzerinden yapılan haberleşmeyle ortak kullanılır. Modül bu pinlere bağlıyken iki cihaz aynı hattı kullanmaya çalışır ve yükleme bozulur. Modülü başka pinlere almak (SoftwareSerial) bu sorunu kalıcı olarak çözer.</dd></div>
             </dl>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== GALERİ ===== -->
+    <!-- ===== GALERİ (şimdilik gizli) =====
+         DÜZENLE: Yeni fotoğrafların olunca bu yorumu kaldırıp galeriyi aç. Kapakta zaten iki
+         fotoğraf var; galeriye farklı kareler koy (parçalar, kablolama, kod ekranı, ilk test...).
     <section class="section" aria-labelledby="h-gallery">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">04 / Galeri</p>
           <h2 id="h-gallery" class="reveal">Süreçten kareler</h2>
         </div>
-        <!-- DÜZENLE: Fotoğrafları /images klasörüne koy, her .ph div'ini bir <img class="photo" ...> ile değiştir.
-             Her fotoğrafa ne gösterdiğini anlatan bir alt metni mutlaka yaz. -->
         <div class="gallery">
-          <figure class="reveal"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: parçalar"><span>galeri-01.jpg</span></div><figcaption><span>Parçalar</span><b>01</b></figcaption></figure>
-          <figure class="reveal" style="--d:.05s"><img class="photo" src="/images/proto-01-montaj.jpg" alt="Montaj aşamasında PROTO-01: dizüstü bilgisayara USB ile bağlı Arduino Uno, L298N motor sürücü, HC-05/06 Bluetooth modülü, dörtlü AA pil yuvası ve iki tekerlekli akrilik şasi" width="1200" height="1600" loading="lazy" decoding="async"><figcaption><span>Montaj</span><b>02</b></figcaption></figure>
-          <figure class="reveal" style="--d:.1s"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: kablolama"><span>galeri-03.jpg</span></div><figcaption><span>Kablolama</span><b>03</b></figcaption></figure>
-          <figure class="reveal"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: kod"><span>galeri-04.jpg</span></div><figcaption><span>Yazılım</span><b>04</b></figcaption></figure>
-          <figure class="reveal" style="--d:.05s"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: ilk test"><span>galeri-05.jpg</span></div><figcaption><span>İlk test</span><b>05</b></figcaption></figure>
-          <figure class="reveal" style="--d:.1s"><img class="photo" src="/images/proto-01-tamamlandi.jpg" alt="Tamamlanmış PROTO-01: şeffaf akrilik şasi üzerinde Arduino Uno, kırmızı L298N motor sürücü, sarı tekerlekli iki DC motor ve renkli jumper kablolar" width="1200" height="1600" loading="lazy" decoding="async"><figcaption><span>Son hâl</span><b>06</b></figcaption></figure>
+          <figure class="reveal"><img class="photo" src="/images/DOSYA.jpg" alt="Fotoğrafta ne göründüğü" width="1200" height="1600" loading="lazy" decoding="async"><figcaption><span>Başlık</span><b>01</b></figcaption></figure>
         </div>
       </div>
     </section>
+    ===== GALERİ SONU ===== -->
 
     <section class="section">
       <div class="container cta-band">

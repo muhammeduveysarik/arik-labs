@@ -58,8 +58,8 @@ grep -rn "DÜZENLE" --include="*.html" --include="*.txt" --include="*.xml" .
 **5. Menü ve alt bilgi.** Her sayfada aynı kopyası var; bir bağlantıyı değiştirirsen
 tüm `.html` dosyalarında değiştir.
 
-**6. Alan adı.** `https://ariklabs.vercel.app` geçen her yeri (HTML `<head>` kısımları,
-`robots.txt`, `sitemap.xml`) gerçek adresle değiştir.
+**6. Alan adı.** Site şu an `https://arik-labs.vercel.app` adresinde. İleride kendi alan adını
+alırsan bu adresin geçtiği her yeri (HTML `<head>` kısımları, `robots.txt`, `sitemap.xml`) değiştir.
 
 ## Yeni günlük (devlog) kaydı ekleme
 

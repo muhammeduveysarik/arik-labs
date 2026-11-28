@@ -3,8 +3,7 @@
 **Otomotiv siber güvenliği laboratuvarı.** Kendi araçlarımı üretiyor, onlara saldırarak
 açıklarını buluyor, kapatıyor ve tüm süreci açıkça belgeliyorum.
 
-<!-- DÜZENLE: Vercel adresi belli olunca aşağıdaki "Canlı site" bağlantısını güncelle. -->
-**Canlı site:** _yakında_ · **İletişim:** [muveysarik6@gmail.com](mailto:muveysarik6@gmail.com) · [LinkedIn](https://www.linkedin.com/in/muveys/)
+**Canlı site:** [arik-labs.vercel.app](https://arik-labs.vercel.app) · **İletişim:** [muveysarik6@gmail.com](mailto:muveysarik6@gmail.com) · [LinkedIn](https://www.linkedin.com/in/muveys/)
 
 <p align="center">
   <img src="images/proto-01-tamamlandi.jpg" alt="PROTO-01: akrilik şasi üzerinde Arduino Uno, L298N motor sürücü ve iki DC motorlu araç" width="420">

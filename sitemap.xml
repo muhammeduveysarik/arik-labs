@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- DÜZENLE: Alan adını değiştir; yeni sayfa eklersen buraya da ekle. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ariklabs.vercel.app/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ariklabs.vercel.app/proje.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ariklabs.vercel.app/guvenlik.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ariklabs.vercel.app/yol-haritasi.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ariklabs.vercel.app/gunluk.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ariklabs.vercel.app/hakkimda.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ariklabs.vercel.app/iletisim.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://arik-labs.vercel.app/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://arik-labs.vercel.app/proje.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://arik-labs.vercel.app/guvenlik.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://arik-labs.vercel.app/yol-haritasi.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://arik-labs.vercel.app/gunluk.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://arik-labs.vercel.app/hakkimda.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://arik-labs.vercel.app/iletisim.html</loc><lastmod>2026-11-28</lastmod></url>
 </urlset>
