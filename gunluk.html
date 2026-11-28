@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Günlük (Devlog) — ARIK LABS</title>
+  <meta name="description" content="ARIK LABS geliştirme günlüğü: PROTO-01 ve otomotiv siber güvenliği çalışmalarının kararları, testleri ve öğrenilenleri.">
+  <meta name="author" content="Muhammed Üveys Arık">
+  <meta name="theme-color" content="#0a0d12">
+  <meta name="color-scheme" content="dark">
+  <!-- DÜZENLE: Kendi alan adını alınca aşağıdaki tüm "https://ariklabs.vercel.app" adreslerini değiştir. -->
+  <link rel="canonical" href="https://ariklabs.vercel.app/gunluk.html">
+
+  <!-- Open Graph / sosyal medya önizlemesi -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARIK LABS">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Günlük (Devlog) — ARIK LABS">
+  <meta property="og:description" content="ARIK LABS geliştirme günlüğü: PROTO-01 ve otomotiv siber güvenliği çalışmalarının kararları, testleri ve öğrenilenleri.">
+  <meta property="og:url" content="https://ariklabs.vercel.app/gunluk.html">
+  <!-- DÜZENLE: İstersen /assets/og-image.png dosyasını kendi görselinle (1200x630) değiştir. -->
+  <meta property="og:image" content="https://ariklabs.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ARIK LABS — otomotiv siber güvenliği laboratuvarı">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Animasyonların titremeden başlaması için JS sınıfını erkenden ekler -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <!-- ===== ORTAK BAŞLIK (tüm sayfalarda aynı; menüye sayfa eklersen hepsinde güncelle) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="ARIK LABS ana sayfa">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 24 L16 8 L24 24 M11.5 18 H20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/>
+            <rect x="22" y="5" width="5" height="5" fill="#ff6a1a"/>
+          </svg>
+        <span>ARIK LABS</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menüyü aç">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+        <ul>
+          <li><a href="/" data-num="00">Ana Sayfa</a></li>
+          <li><a href="/proje.html" data-num="01">PROTO-01</a></li>
+          <li><a href="/guvenlik.html" data-num="02">Güvenlik</a></li>
+          <li><a href="/yol-haritasi.html" data-num="03">Yol Haritası</a></li>
+          <li><a href="/gunluk.html" data-num="04" aria-current="page">Günlük</a></li>
+          <li><a href="/hakkimda.html" data-num="05">Hakkımda</a></li>
+          <li class="nav-cta"><a href="/iletisim.html" data-num="06">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="/">ARIK LABS</a> / Günlük</p>
+        <h1 class="reveal">Geliştirme günlüğü</h1>
+        <p class="lead reveal" style="--d:.1s">Kararlar, testler, hatalar ve öğrendiklerim. Sonucu ne olursa olsun her adımı tarihleriyle burada kaydediyorum.</p>
+        <p class="eyebrow" style="margin-top:2rem">Geliştirme günlüğü · En yeni üstte</p>
+      </div>
+    </section>
+
+    <section class="section section--flush" aria-label="Kayıtlar">
+      <div class="container">
+        <div class="log-list">
+          <!-- =====================================================================
+               YENİ KAYIT ŞABLONU — Aşağıdaki bloğu kopyala, yorum işaretlerini kaldır,
+               listenin EN ÜSTÜNE yapıştır. Numarayı bir artır (#004, #005...).
+          <article class="log-card reveal" id="kayit-004">
+            <div class="log-meta">
+              <span class="log-no">#004</span>
+              <time datetime="2026-12-01">1 Aralık 2026</time>
+              <span>Kategori</span>
+            </div>
+            <h2>Kayıt başlığı</h2>
+            <p>Ne yaptım, ne oldu, ne öğrendim? Kısa ve net yaz.</p>
+            <ul class="log-tags" aria-label="Etiketler"><li>Etiket</li></ul>
+          </article>
+               ===================================================================== -->
+          <!-- ===== KAYIT 003 BAŞLANGIÇ ===== -->
+          <article class="log-card reveal" id="kayit-003">
+            <div class="log-meta">
+              <span class="log-no">#003</span>
+              <!-- DÜZENLE: Tarihi kontrol et (datetime="YYYY-AA-GG" biçiminde). -->
+              <time datetime="2026-11-28">28 Kasım 2026</time>
+              <span>Duyuru</span>
+            </div>
+            <h2>Site yayında</h2>
+            <!-- DÜZENLE: Kaydın metnini kendi cümlelerinle genişlet. -->
+            <p>ARIK LABS sitesi yayına girdi. Bundan sonra PROTO-01'in yapım sürecini, karşılaştığım sorunları ve güvenlik testlerimi burada adım adım paylaşacağım.</p>
+            <ul class="log-tags" aria-label="Etiketler"><li>Site</li><li>Duyuru</li></ul>
+          </article>
+          <!-- ===== KAYIT 003 BİTİŞ ===== -->
+          <!-- ===== KAYIT 002 BAŞLANGIÇ ===== -->
+          <article class="log-card reveal" id="kayit-002">
+            <div class="log-meta">
+              <span class="log-no">#002</span>
+              <!-- DÜZENLE: Tarihi kontrol et (datetime="YYYY-AA-GG" biçiminde). -->
+              <time datetime="2026-11">Kasım 2026</time>
+              <span>Saha testi</span>
+            </div>
+            <h2>PROTO-01 ilk kez yolda</h2>
+            <!-- DÜZENLE: Kaydın metnini kendi cümlelerinle genişlet. -->
+            <p>Telefonla kontrol edilen ilk prototip ilk sürüşünü yaptı. Faz 1 böylece tamamlandı.</p>
+            <ul class="log-tags" aria-label="Etiketler"><li>PROTO-01</li><li>Faz 1</li><li>Test</li></ul>
+          </article>
+          <!-- ===== KAYIT 002 BİTİŞ ===== -->
+          <!-- ===== KAYIT 001 BAŞLANGIÇ ===== -->
+          <article class="log-card reveal" id="kayit-001">
+            <div class="log-meta">
+              <span class="log-no">#001</span>
+              <!-- DÜZENLE: Tarihi kontrol et (datetime="YYYY-AA-GG" biçiminde). -->
+              <time datetime="2026">2026</time>
+              <span>Karar</span>
+            </div>
+            <h2>Karar: önce kumandalı araba</h2>
+            <!-- DÜZENLE: Kaydın metnini kendi cümlelerinle genişlet. -->
+            <p>Otomotiv siber güvenliğine doğrudan karmaşık sistemlerle başlamak yerine, her parçasını kendim kurduğum basit bir kumandalı araçla başlamaya karar verdim. Neye saldıracağımı anlamak için önce onu kendim yapmam gerekiyor.</p>
+            <ul class="log-tags" aria-label="Etiketler"><li>Strateji</li><li>Faz 1</li></ul>
+          </article>
+          <!-- ===== KAYIT 001 BİTİŞ ===== -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ORTAK ALT BİLGİ ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/" aria-label="ARIK LABS ana sayfa">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 24 L16 8 L24 24 M11.5 18 H20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/>
+            <rect x="22" y="5" width="5" height="5" fill="#ff6a1a"/>
+          </svg>
+            <span>ARIK LABS</span>
+          </a>
+          <p style="margin-top:1rem">Araçları tasarlayan ve siber saldırılara karşı koruyan bir otomotiv güvenliği laboratuvarı. Tüm testler yalnızca kendi araçlarımda yapılır.</p>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul>
+            <li><a href="/proje.html">PROTO-01</a></li>
+            <li><a href="/guvenlik.html">Tehdit modeli</a></li>
+            <li><a href="/yol-haritasi.html">Yol haritası</a></li>
+            <li><a href="/gunluk.html">Günlük</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Bağlantı</h2>
+          <!-- DÜZENLE: Bağlantıların değişirse burayı ve iletisim.html'i güncelle. -->
+          <ul>
+            <li><a href="mailto:muveysarik6@gmail.com">E-posta</a></li>
+            <li><a href="https://www.linkedin.com/in/muveys/" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (yeni sekmede açılır)</span></a></li>
+            <li><a href="https://github.com/muhammeduveysarik" rel="noopener" target="_blank">GitHub<span class="sr-only"> (yeni sekmede açılır)</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> ARIK LABS · Muhammed Üveys Arık</span>
+        <span>Bilecik / Kocaeli · Türkiye</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

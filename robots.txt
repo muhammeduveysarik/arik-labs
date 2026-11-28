@@ -1,0 +1,5 @@
+# DÜZENLE: Kendi alan adını alınca Sitemap adresini değiştir.
+User-agent: *
+Allow: /
+
+Sitemap: https://ariklabs.vercel.app/sitemap.xml

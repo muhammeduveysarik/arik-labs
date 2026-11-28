@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PROTO-01 — ARIK LABS</title>
+  <meta name="description" content="PROTO-01: Arduino Uno ve Bluetooth ile telefondan kontrol edilen deneysel araç. Teknik özellikler, yapım süreci, sorunlar ve öğrenilenler.">
+  <meta name="author" content="Muhammed Üveys Arık">
+  <meta name="theme-color" content="#0a0d12">
+  <meta name="color-scheme" content="dark">
+  <!-- DÜZENLE: Kendi alan adını alınca aşağıdaki tüm "https://ariklabs.vercel.app" adreslerini değiştir. -->
+  <link rel="canonical" href="https://ariklabs.vercel.app/proje.html">
+
+  <!-- Open Graph / sosyal medya önizlemesi -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ARIK LABS">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="PROTO-01 — ARIK LABS">
+  <meta property="og:description" content="PROTO-01: Arduino Uno ve Bluetooth ile telefondan kontrol edilen deneysel araç. Teknik özellikler, yapım süreci, sorunlar ve öğrenilenler.">
+  <meta property="og:url" content="https://ariklabs.vercel.app/proje.html">
+  <!-- DÜZENLE: İstersen /assets/og-image.png dosyasını kendi görselinle (1200x630) değiştir. -->
+  <meta property="og:image" content="https://ariklabs.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ARIK LABS — otomotiv siber güvenliği laboratuvarı">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Animasyonların titremeden başlaması için JS sınıfını erkenden ekler -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <!-- ===== ORTAK BAŞLIK (tüm sayfalarda aynı; menüye sayfa eklersen hepsinde güncelle) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="ARIK LABS ana sayfa">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 24 L16 8 L24 24 M11.5 18 H20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/>
+            <rect x="22" y="5" width="5" height="5" fill="#ff6a1a"/>
+          </svg>
+        <span>ARIK LABS</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menüyü aç">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+        <ul>
+          <li><a href="/" data-num="00">Ana Sayfa</a></li>
+          <li><a href="/proje.html" data-num="01" aria-current="page">PROTO-01</a></li>
+          <li><a href="/guvenlik.html" data-num="02">Güvenlik</a></li>
+          <li><a href="/yol-haritasi.html" data-num="03">Yol Haritası</a></li>
+          <li><a href="/gunluk.html" data-num="04">Günlük</a></li>
+          <li><a href="/hakkimda.html" data-num="05">Hakkımda</a></li>
+          <li class="nav-cta"><a href="/iletisim.html" data-num="06">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="/">ARIK LABS</a> / PROTO-01</p>
+        <h1 class="reveal">PROTO-01: telefonla kontrol edilen deneysel araç</h1>
+        <p class="lead reveal" style="--d:.1s">ARIK LABS'in ilk prototipi. Bir aracın kablosuz bağlantısını, en basit hâliyle sıfırdan kurup sonra ona saldırabilmek için tasarlandı.</p>
+        <p class="eyebrow" style="margin-top:2rem">Faz 1 · Tamamlandı · Kasım 2026</p>
+      </div>
+    </section>
+
+    <!-- ===== KAPAK FOTOĞRAFI ===== -->
+    <section class="container" aria-label="Kapak fotoğrafı">
+      <figure class="reveal">
+        <!-- DÜZENLE: <img class="photo" style="aspect-ratio:16/9" src="/images/proto-01-genel.jpg" alt="PROTO-01'in genel görünümü" width="1600" height="900" loading="lazy" decoding="async"> -->
+        <div class="ph ph--wide" role="img" aria-label="PROTO-01 genel görünüm fotoğrafı için yer tutucu"><span>Foto · proto-01-genel.jpg</span></div>
+        <figcaption><span>PROTO-01 — genel görünüm</span><b>FIG.02</b></figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== TEKNİK ÖZELLİKLER ===== -->
+    <section class="section section--flush" aria-labelledby="h-spec">
+      <div class="container split">
+        <div class="stack">
+          <p class="eyebrow">01 / Teknik özellikler</p>
+          <h2 id="h-spec" class="reveal">Parça listesi</h2>
+          <p class="muted reveal">Bilinçli olarak basit ve ucuz parçalar seçildi. Amaç, her bileşenin ne yaptığını tam olarak anlamak ve saldırı yüzeyini net görebilmek.</p>
+        </div>
+        <div class="reveal">
+          <!-- DÜZENLE: "Belirtilecek" yazan satırları kendi parçalarınla doldur. -->
+          <table class="spec-table">
+            <caption>PROTO-01 · REV A</caption>
+            <tbody>
+              <tr><th scope="row">Kontrol kartı</th><td>Arduino Uno (ATmega328P)</td></tr>
+              <tr><th scope="row">Kablosuz bağlantı</th><td>Bluetooth Classic — HC-05 / HC-06 modülü (seri port profili)</td></tr>
+              <tr><th scope="row">Kontrol arayüzü</th><td>Akıllı telefon · <!-- DÜZENLE: kullandığın uygulamanın adı --> <span class="tbd">Belirtilecek</span></td></tr>
+              <tr><th scope="row">Motor sürücü</th><td><!-- DÜZENLE: ör. L298N / L293D --> <span class="tbd">Belirtilecek</span></td></tr>
+              <tr><th scope="row">Motorlar</th><td><!-- DÜZENLE: adet ve tip, ör. 4× DC redüktörlü motor --> <span class="tbd">Belirtilecek</span></td></tr>
+              <tr><th scope="row">Güç kaynağı</th><td><!-- DÜZENLE: pil tipi ve voltajı --> <span class="tbd">Belirtilecek</span></td></tr>
+              <tr><th scope="row">Şasi</th><td><!-- DÜZENLE: hazır kit mi, kendi yapımın mı --> <span class="tbd">Belirtilecek</span></td></tr>
+              <tr><th scope="row">Yazılım</th><td>Arduino (C/C++) · <!-- DÜZENLE: GitHub kod linki --> <span class="tbd">Belirtilecek</span></td></tr>
+              <tr><th scope="row">Boyut / ağırlık</th><td><!-- DÜZENLE --> <span class="tbd">Belirtilecek</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== YAPIM SÜRECİ ===== -->
+    <section class="section" aria-labelledby="h-build">
+      <div class="container split">
+        <div class="stack">
+          <p class="eyebrow">02 / Yapım süreci</p>
+          <h2 id="h-build" class="reveal">Fikirden ilk sürüşe</h2>
+          <p class="muted reveal">Beş adımda nasıl ilerlediğim. Her adımın detayı zamanla günlükte paylaşılacak.</p>
+        </div>
+        <!-- DÜZENLE: Her adımın açıklamasını kendi deneyiminle doldur/genişlet. -->
+        <ol class="timeline">
+          <li class="is-done reveal">
+            <div class="tl-meta"><span class="tl-step">ADIM 01</span></div>
+            <h3>Fikir</h3>
+            <p>Otomotiv siber güvenliğine, önce kendi kurduğum ve her parçasını bildiğim basit bir araçla başlama kararı.</p>
+          </li>
+          <li class="is-done reveal">
+            <div class="tl-meta"><span class="tl-step">ADIM 02</span></div>
+            <h3>Parça seçimi</h3>
+            <p>Arduino Uno, Bluetooth modülü, motor sürücü, motorlar ve pilin seçilmesi. <!-- DÜZENLE: neden bu parçaları seçtin? --></p>
+          </li>
+          <li class="is-done reveal">
+            <div class="tl-meta"><span class="tl-step">ADIM 03</span></div>
+            <h3>Montaj</h3>
+            <p>Şasinin kurulması, motorların ve elektronik bileşenlerin bağlanması. <!-- DÜZENLE: bağlantı şeması eklenebilir --></p>
+          </li>
+          <li class="is-done reveal">
+            <div class="tl-meta"><span class="tl-step">ADIM 04</span></div>
+            <h3>Yazılım</h3>
+            <p>Telefondan gelen komutları Bluetooth üzerinden okuyup motorlara ileten Arduino kodunun yazılması. <!-- DÜZENLE: komut yapısı (ör. hangi karakter ne yapıyor) --></p>
+          </li>
+          <li class="is-done reveal">
+            <div class="tl-meta"><span class="tl-step">ADIM 05</span><span class="badge badge--done">Kasım 2026</span></div>
+            <h3>Test</h3>
+            <p>İlk sürüş ve temel hareket testleri. Bu adımla Faz 1 tamamlandı. <!-- DÜZENLE: test sonuçları --></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== SORUNLAR VE ÖĞRENDİKLERİM ===== -->
+    <section class="section" aria-labelledby="h-lessons">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">03 / Sorunlar ve öğrendiklerim</p>
+          <h2 id="h-lessons" class="reveal">Neler ters gitti, ne öğrendim?</h2>
+          <p class="lead reveal">Her sorunu aynı yapıyla kaydediyorum: ne oldu, neden oldu, nasıl çözdüm, ne öğrendim.</p>
+        </div>
+        <!-- DÜZENLE: Aşağıdaki kartları gerçek sorunlarınla doldur. Yeni sorun için bir <article> bloğunu kopyala. -->
+        <div class="grid grid-2">
+          <article class="card reveal">
+            <span class="card-num">SORUN 01</span>
+            <h3>Başlık ekle</h3>
+            <dl class="stack" style="margin:0">
+              <div><dt class="eyebrow eyebrow--plain">Ne oldu?</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
+              <div><dt class="eyebrow eyebrow--plain">Çözüm</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
+              <div><dt class="eyebrow eyebrow--plain">Öğrendiğim</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
+            </dl>
+          </article>
+          <article class="card reveal" style="--d:.08s">
+            <span class="card-num">SORUN 02</span>
+            <h3>Başlık ekle</h3>
+            <dl class="stack" style="margin:0">
+              <div><dt class="eyebrow eyebrow--plain">Ne oldu?</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
+              <div><dt class="eyebrow eyebrow--plain">Çözüm</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
+              <div><dt class="eyebrow eyebrow--plain">Öğrendiğim</dt><dd class="muted" style="margin:.25rem 0 0"><span class="tbd">Belirtilecek</span></dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALERİ ===== -->
+    <section class="section" aria-labelledby="h-gallery">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">04 / Galeri</p>
+          <h2 id="h-gallery" class="reveal">Süreçten kareler</h2>
+        </div>
+        <!-- DÜZENLE: Fotoğrafları /images klasörüne koy, her .ph div'ini bir <img class="photo" ...> ile değiştir.
+             Her fotoğrafa ne gösterdiğini anlatan bir alt metni mutlaka yaz. -->
+        <div class="gallery">
+          <figure class="reveal"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: parçalar"><span>galeri-01.jpg</span></div><figcaption><span>Parçalar</span><b>01</b></figcaption></figure>
+          <figure class="reveal" style="--d:.05s"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: montaj"><span>galeri-02.jpg</span></div><figcaption><span>Montaj</span><b>02</b></figcaption></figure>
+          <figure class="reveal" style="--d:.1s"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: kablolama"><span>galeri-03.jpg</span></div><figcaption><span>Kablolama</span><b>03</b></figcaption></figure>
+          <figure class="reveal"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: kod"><span>galeri-04.jpg</span></div><figcaption><span>Yazılım</span><b>04</b></figcaption></figure>
+          <figure class="reveal" style="--d:.05s"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: ilk test"><span>galeri-05.jpg</span></div><figcaption><span>İlk test</span><b>05</b></figcaption></figure>
+          <figure class="reveal" style="--d:.1s"><div class="ph" role="img" aria-label="Fotoğraf yer tutucu: son hâl"><span>galeri-06.jpg</span></div><figcaption><span>Son hâl</span><b>06</b></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta-band">
+        <div class="stack">
+          <p class="eyebrow">Birlikte çalışalım</p>
+          <h2 class="reveal">Otomotiv güvenliği üzerine konuşmak ister misin?</h2>
+          <p class="lead reveal">Staj, proje ortaklığı, mentorluk ya da sadece fikir alışverişi için yazabilirsin.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/iletisim.html">İletişime geç <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ORTAK ALT BİLGİ ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/" aria-label="ARIK LABS ana sayfa">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 24 L16 8 L24 24 M11.5 18 H20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter"/>
+            <rect x="22" y="5" width="5" height="5" fill="#ff6a1a"/>
+          </svg>
+            <span>ARIK LABS</span>
+          </a>
+          <p style="margin-top:1rem">Araçları tasarlayan ve siber saldırılara karşı koruyan bir otomotiv güvenliği laboratuvarı. Tüm testler yalnızca kendi araçlarımda yapılır.</p>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul>
+            <li><a href="/proje.html">PROTO-01</a></li>
+            <li><a href="/guvenlik.html">Tehdit modeli</a></li>
+            <li><a href="/yol-haritasi.html">Yol haritası</a></li>
+            <li><a href="/gunluk.html">Günlük</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Bağlantı</h2>
+          <!-- DÜZENLE: Bağlantıların değişirse burayı ve iletisim.html'i güncelle. -->
+          <ul>
+            <li><a href="mailto:muveysarik6@gmail.com">E-posta</a></li>
+            <li><a href="https://www.linkedin.com/in/muveys/" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (yeni sekmede açılır)</span></a></li>
+            <li><a href="https://github.com/muhammeduveysarik" rel="noopener" target="_blank">GitHub<span class="sr-only"> (yeni sekmede açılır)</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> ARIK LABS · Muhammed Üveys Arık</span>
+        <span>Bilecik / Kocaeli · Türkiye</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
